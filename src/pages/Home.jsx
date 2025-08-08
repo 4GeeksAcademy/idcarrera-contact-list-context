@@ -1,16 +1,38 @@
-import rigoImageUrl from "../assets/img/rigo-baby.jpg";
-import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
+import React from "react";
+import { ContactList } from "../components/ContactList";
+import { Link } from "react-router-dom";
 
-export const Home = () => {
+const Home = () => {
+    return (
+        <div className="container">
+            <div
+                style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginBottom: "1rem"
+                }}
+            >
+                <h1>Agenda de Contactos</h1>
+                <Link to="/add-contact">
+                    <button style={{
+                        backgroundColor: "green",
+                        color: "white",
+                        padding: "10px 16px",
+                        border: "none",
+                        borderRadius: "6px",
+                        fontWeight: "bold",
+                        cursor: "pointer"
+                    }}>
+                        Add new contact
+                    </button>
+                </Link>
+            </div>
+            <hr />
+            <h2>Mis Contactos</h2>
+            <ContactList />
+        </div>
+    );
+};
 
-  const {store, dispatch} =useGlobalReducer()
-
-	return (
-		<div className="text-center mt-5">
-			<h1>Hello Rigo!!</h1>
-			<p>
-				<img src={rigoImageUrl} />
-			</p>
-		</div>
-	);
-}; 
+export default Home;
